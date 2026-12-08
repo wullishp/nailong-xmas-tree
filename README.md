@@ -1,9 +1,14 @@
 # 奶龙圣诞树 · Mellow Christmas Tree
 
+**在线地址：https://wullishp.github.io/nailong-xmas-tree/** ← 直接发给别人就能打开
+
 一棵用代码敲出来的圣诞树，树的每一层都由奶龙（Mellow）堆成，支持**手势控制**。
 
 复刻自抖音上「代码敲出来的浪漫」那类圣诞树，角色用的是你之前做的 Codex 桌宠模型
 `mellow`（v2 sprite sheet），所以长相和你那张参考图完全一致。
+
+> 在线版：打开即可用，手势识别需要 HTTPS 或 localhost —— GitHub Pages 是 HTTPS，没问题。
+> 手机上也能开，但手势/摄像头体验最好在电脑上。
 
 ---
 
