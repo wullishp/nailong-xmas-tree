@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#05070d" />
+<title>奶龙圣诞树 · Mellow Christmas Tree</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffc93a'/%3E%3Cellipse cx='16' cy='13' rx='7' ry='8' fill='%23ffd75e'/%3E%3Cellipse cx='16' cy='19' rx='5' ry='4' fill='%23fff3d0'/%3E%3Ccircle cx='12.6' cy='11' r='1.7' fill='%23241c18'/%3E%3Ccircle cx='19.4' cy='11' r='1.7' fill='%23241c18'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="./styles.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/",
+    "mediapipe": "./vendor/mediapipe/vision_bundle.mjs"
+  }
+}
+</script>
+</head>
+<body>
+
+<canvas id="scene"></canvas>
+
+<header class="hud top">
+  <div class="brand">
+    <div class="brand-mark">奶</div>
+    <div class="brand-text">
+      <h1>奶龙圣诞树</h1>
+      <p>MELLOW · HAND&nbsp;GESTURE&nbsp;CHRISTMAS&nbsp;TREE</p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="btn-music" class="chip" title="铃儿响叮当">♪ 音乐</button>
+    <button id="btn-snow" class="chip is-on" title="雪花">❄ 雪花</button>
+    <button id="btn-spin" class="chip is-on" title="自动旋转">↻ 旋转</button>
+    <button id="btn-gesture" class="chip chip-primary" title="用摄像头手势控制">✋ 手势控制</button>
+    <button id="btn-shot" class="chip" title="保存当前画面">⌾ 截图</button>
+    <button id="btn-full" class="chip chip-icon" title="全屏">⛶</button>
+  </div>
+</header>
+
+<aside id="cam-panel" class="panel is-hidden">
+  <div class="panel-head">
+    <span>手势识别</span>
+    <button id="cam-close" class="panel-close" title="关闭">×</button>
+  </div>
+
+  <div class="cam-wrap">
+    <video id="cam" playsinline muted autoplay></video>
+    <canvas id="cam-overlay" width="320" height="240"></canvas>
+    <div id="cam-hint" class="cam-hint">正在开启摄像头…</div>
+  </div>
+
+  <div id="pose-pill" class="pose-pill"><i></i><span>未检测到手</span></div>
+
+  <ul class="legend">
+    <li><b>✋</b> 张开手掌 <em>点亮圣诞树</em></li>
+    <li><b>✊</b> 握拳 <em>熄灭 / 静止</em></li>
+    <li><b>☝</b> 食指 <em>左右转头</em></li>
+    <li><b>✌</b> 剪刀手 <em>切换配色</em></li>
+    <li><b>👍</b> 点赞 <em>放一场烟花</em></li>
+    <li><b>↔</b> 手远近 <em>拉近 / 推远</em></li>
+  </ul>
+</aside>
+
+<footer class="hud bottom">
+  <div class="tips">
+    <span class="tip-key">拖拽</span> 环视
+    <span class="sep">·</span>
+    <span class="tip-key">滚轮</span> 缩放
+    <span class="sep">·</span>
+    <span class="tip-key">点击奶龙</span> 它会跳一下
+    <span class="sep">·</span>
+    <span class="tip-key">1–6</span> 模拟手势
+  </div>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<div id="loader" class="loader">
+  <div class="loader-tree">
+    <span></span><span></span><span></span>
+  </div>
+  <div class="loader-title">正在编织一棵奶龙圣诞树</div>
+  <div class="loader-bar"><i id="loader-bar"></i></div>
+  <div id="loader-text" class="loader-text">搭建场景…</div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
